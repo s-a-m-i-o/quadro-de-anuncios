@@ -75,3 +75,161 @@
         height: 125px;
     }
 }
+
+.container-dias {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 1.5rem;
+padding: 16px;
+width: 100%;
+}
+
+.navegacao-semanas {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+width: 100%;
+max-width: 680px;
+background-color: var(--cards);
+border: 1px solid var(--chumbo);
+border-radius: 10px;
+padding: 10px 16px;
+}
+
+.info-semana {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 2px;
+text-align: center;
+}
+
+.label-semana {
+font-family: var(--titulo);
+color: var(--dourado-claro);
+font-size: 1rem;
+font-weight: 700;
+}
+
+.range-semana {
+font-family: var(--sub-titulo);
+color: var(--texto);
+font-size: 0.85rem;
+opacity: 0.85;
+}
+
+.btn-seta {
+display: flex;
+align-items: center;
+justify-content: center;
+width: 42px;
+height: 42px;
+border-radius: 8px;
+border: 1px solid var(--dourado);
+background-color: var(--preto);
+color: var(--dourado-claro);
+cursor: pointer;
+transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-seta:hover:not(:disabled) {
+background-color: var(--roxo-escuro);
+border-color: var(--dourado-claro);
+}
+
+.btn-seta:disabled {
+opacity: 0.25;
+cursor: not-allowed;
+border-color: var(--chumbo);
+color: var(--chumbo);
+}
+
+.tabela {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 1.25rem;
+width: 100%;
+max-width: 1100px;
+}
+
+.card-dia {
+width: 100%;
+background-color: var(--cards);
+border: 1px solid var(--chumbo);
+border-radius: 10px;
+padding: 16px;
+}
+
+.card-dia h2 {
+font-family: var(--titulo);
+color: var(--dourado-claro);
+text-align: center;
+padding-bottom: 10px;
+margin-bottom: 14px;
+border-bottom: 1px solid var(--dourado);
+line-height: 1.35;
+}
+
+.grade-pessoas {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 12px;
+}
+
+.pessoa {
+flex: 1 1 220px;
+max-width: 240px;
+background-color: var(--preto);
+border: 1px solid var(--chumbo);
+border-radius: 8px;
+padding: 8px;
+display: flex;
+flex-direction: column;
+align-items: center;
+}
+
+.pessoa img {
+width: 100%;
+height: 170px;
+object-fit: contain;
+display: block;
+background-color: var(--roxo-escuro);
+border-radius: 7px;
+}
+
+.mensagem-vazia {
+width: 100%;
+text-align: center;
+padding: 28px 16px;
+background-color: var(--cards);
+border: 1px solid var(--chumbo);
+border-radius: 10px;
+color: var(--texto);
+}
+
+@media (max-width: 768px) {
+.navegacao-semanas {
+padding: 10px 12px;
+gap: 8px;
+}
+
+.btn-seta {
+    width: 38px;
+    height: 38px;
+}
+
+.pessoa {
+    flex: 0 0 calc(50% - 6px);
+    max-width: calc(50% - 6px);
+}
+
+.pessoa img {
+    height: 130px;
+}
+
+
+}
