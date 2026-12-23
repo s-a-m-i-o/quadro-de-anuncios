@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Designações da semana
-    </title>
+    <title>Designações da semana</title>
     <link rel="stylesheet" href="./src/css/reset.css">
     <link rel="stylesheet" href="./src/css/imports-root.css">
     <link rel="stylesheet" href="./src/css/global.css">
@@ -17,34 +17,39 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
     <!-- FIM IMPORTS -->
-
 </head>
+
 <body>
 
-    <header class="cabecalho">        
+    <header class="cabecalho">
         <h1 class="titulo">Designações da Semana</h1>
     </header>
 
     <main>
         <section class="conteudo">
-            <nav class="navegacao">
-                <button class="btn esquerdo" id="btn-esquerda">
-                <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <h2 class="titulo-semana">Semana</h2>
-                <button class="btn direito" id="btn-direita">
-                <i class="fa-solid fa-chevron-right"></i>
+            <div class="navegacao-semanas">
+                <button type="button" id="btn-esquerda" class="btn-seta" aria-label="Semana anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
                 </button>
 
-            </nav>
+                <div class="info-semana">
+                    <span id="label-semana">Semana atual</span>
+                    <small id="intervalo-semana"></small>
+                </div>
+
+                <button type="button" id="btn-direita" class="btn-seta" aria-label="Próxima semana">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
 
             <div class="designacao">
-                <h3 class="titulo-semana"></h3>
-                <img src="./src/img/01mwb/1semana.jpg" alt="Designações da semana" id="imagem-semana">
+                <h2 class="titulo-semana" id="titulo-semana">Semana</h2>
+                <img src="./src/img/01mwb/2026-12-21.jpg" alt="Designações da semana" id="imagem-semana">
             </div>
+
             <a href="https://wol.jw.org/bzs/wol/b/r402/lp-lsb/nwt/46/14#v=46:14:40" target="_blank" class="biblia">
                 1 Corintios 14:40
             </a>
@@ -59,7 +64,7 @@
         <p>2026</p>
     </footer>
 
-    <script src="./src/js/script.js"></script>
-    <script src="./src/js/menu.js"></script>
+    <script src="./src/js/mwb.js"></script>
 </body>
+
 </html>
