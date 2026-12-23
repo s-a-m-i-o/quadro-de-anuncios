@@ -78,10 +78,10 @@ const ESCALA_LIMPEZA = [
         data: "16/01/2027",
         diaSemana: "Sábado",
         fotos: [
-            "./src/img/03limpeza/semana/engrenagem1.png",
-            "./src/img/03limpeza/semana/engrenagem1.png",
-            "./src/img/03limpeza/semana/engrenagem1.png",
-            "./src/img/03limpeza/semana/engrenagem1.png"
+            "./src/img/03limpeza/semana/evento1.jpg",
+            "./src/img/03limpeza/semana/evento1.jpg",
+            "./src/img/03limpeza/semana/evento1.jpg",
+            "./src/img/03limpeza/semana/evento1.jpg"
         ]
     },
     {
