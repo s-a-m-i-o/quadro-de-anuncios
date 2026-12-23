@@ -1,14 +1,77 @@
-main.conteudo {
+.container-dias {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 5px;
+    gap: 1.5rem;
+    padding: 16px;
 }
 
-
-
-img {
+.tabela {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
     width: 100%;
-    height: auto;
+    max-width: 1100px;
+}
+
+.card-dia {
+    width: 100%;
+    background-color: var(--cards);
+    border: 1px solid var(--chumbo);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.card-dia h2 {
+    color: var(--dourado-claro);
+    text-align: center;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--dourado);
+}
+
+.grade-pessoas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.pessoa {
+    flex: 1 1 220px;
+    max-width: 240px;
+    background-color: var(--preto);
+    border: 1px solid var(--chumbo);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.pessoa img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    background-color: var(--roxo-escuro);
+    border-radius: 7px;
+}
+
+.pessoa span {
+    color: var(--texto);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .pessoa {
+        flex: 0 0 calc(50% - 6px);
+        max-width: calc(50% - 6px);
+    }
+
+    .pessoa img {
+        height: 125px;
+    }
 }
