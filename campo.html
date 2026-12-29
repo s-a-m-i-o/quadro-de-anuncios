@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,7 @@
     <link rel="stylesheet" href="./src/css/reset.css">
     <link rel="stylesheet" href="./src/css/imports-root.css">
     <link rel="stylesheet" href="./src/css/global.css">
-    <link rel="stylesheet" href="./src/css/campo.css">
+    <link rel="stylesheet" href="./src/css/testecampo.css">
 
     <!-- IMPORTS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -16,32 +17,51 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
     <!-- FIM IMPORTS -->
-
 </head>
+
 <body>
-    <header class="cabecalho">        
+
+    <header class="cabecalho">
         <h1 class="titulo">Pregação</h1>
-        <h2 class="subtitulo">DEZEMBRO</h2>
     </header>
-    <main class="conteudo">
 
-        <img src="./src/img/04campo/campo.jpg" alt="Designações de saida de campo" title="Campo">
-        <a href="https://wol.jw.org/bzs/wol/b/r402/lp-lsb/nwt/55/4#v=55:4:2" target="_blank" class="biblia">
-            2 Timóteo 4:2
-        </a>
+    <main>
+        <section class="conteudo-campo">
+            <div class="navegacao-periodo">
+                <button type="button" id="btn-anterior" class="btn-seta" aria-label="Semana anterior">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div class="info-periodo">
+                    <span id="label-periodo">Calendário Semanal</span>
+                    <small id="subtitulo-periodo"></small>
+                </div>
+                <button type="button" id="btn-proximo" class="btn-seta" aria-label="Próxima semana">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
 
-        <a href="/index.html" class="voltar" title="Voltar">
-            <i class="fa-solid fa-circle-arrow-left"></i>
-        </a>
-        
+            <h2 id="faixa-semana-extenso" class="faixa-semana-extenso"></h2>
+
+            <div id="calendario-campo" class="calendario-semana"></div>
+
+            <a href="https://wol.jw.org/bzs/wol/b/r402/lp-lsb/nwt/46/14#v=46:14:40" target="_blank" class="biblia">
+                1 Corintios 14:40
+            </a>
+            <a href="/index.html" class="voltar" title="Voltar">
+                <i class="fa-solid fa-circle-arrow-left"></i>
+            </a>
+        </section>
     </main>
+
     <footer class="rodape">
         <p class="cong">Congregação LS São Carlos</p>
         <p>2026</p>
     </footer>
-    <script src="./src/js/menu.js"></script>
+
+    <script src="./src/js/testecampo.js"></script>
 </body>
+
 </html>
