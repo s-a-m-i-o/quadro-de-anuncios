@@ -24,23 +24,16 @@
 
 .info-periodo {
     display: flex;
-    flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    gap: 2px;
 }
 
 #label-periodo {
     font-family: var(--titulo);
     color: var(--dourado-claro);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 700;
-}
-
-#subtitulo-periodo {
-    color: var(--texto);
-    font-size: 0.92rem;
-    opacity: 0.9;
 }
 
 .btn-seta {
@@ -88,32 +81,27 @@
     text-align: center;
 }
 
-.calendario-semana {
+/* DESTAQUE DO DIA */
+.destaque-dia-campo {
     display: flex;
-    flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
     width: 100%;
 }
 
-.card-campo-semana {
+.card-destaque-campo {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    flex: 1 1 310px;
-    max-width: 350px;
+    width: 100%;
+    max-width: 410px;
     background-color: var(--cards);
-    border: 1px solid var(--chumbo);
-    border-radius: 12px;
+    border: 2px solid var(--dourado);
+    border-radius: 14px;
     padding: 16px;
+    box-shadow: 0 0 0 1px rgba(201, 168, 76, 0.25);
 }
 
-.card-campo-semana.hoje {
-    border-color: var(--dourado);
-    box-shadow: 0 0 0 1px var(--dourado);
-}
-
-.card-campo-cabecalho {
+.card-destaque-cabecalho {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -123,14 +111,14 @@
     padding-bottom: 10px;
 }
 
-.card-campo-cabecalho h2 {
+.card-destaque-cabecalho h2 {
     color: var(--dourado-claro);
-    font-size: 1.45rem;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1.2;
 }
 
-.card-campo-cabecalho span {
+.card-destaque-cabecalho span {
     color: var(--texto);
     font-size: 1.15rem;
     font-weight: 600;
@@ -167,29 +155,108 @@
     text-align: right;
 }
 
-.area-foto-campo {
+.area-foto-destaque {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 160px;
+    min-height: 185px;
     padding: 8px;
     border-radius: 10px;
     background-color: var(--preto);
     border: 1px solid var(--roxo-escuro);
 }
 
-.area-foto-campo img {
+.area-foto-destaque img {
     width: 100%;
-    max-width: 240px;
+    max-width: 245px; /* <<<--- imagem aqui */
     height: auto;
     object-fit: contain;
     border-radius: 8px;
 }
 
-.sem-foto-campo {
+/* CALENDÁRIO DA SEMANA (TODOS OS DIAS, COMPACTOS, NÃO CLICÁVEIS) */
+.calendario-semana-mini {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.card-campo-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 210px;
+    max-width: 260px;
+    background-color: var(--cards);
+    border: 1px solid var(--chumbo);
+    border-radius: 10px;
+    padding: 10px;
+    user-select: none;
+}
+
+.card-campo-mini.ativo-hoje {
+    border-color: var(--dourado);
+}
+
+.card-mini-cabecalho {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+    border-bottom: 1px solid var(--chumbo);
+    padding-bottom: 6px;
+}
+
+.card-mini-cabecalho h3 {
+    color: var(--dourado-claro);
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.card-mini-cabecalho span {
     color: var(--texto);
     font-size: 0.9rem;
+}
+
+.meta-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.82rem;
+    color: var(--texto);
+}
+
+.meta-mini div {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.area-foto-mini {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 108px;
+    padding: 6px;
+    border-radius: 8px;
+    background-color: var(--preto);
+    border: 1px solid var(--roxo-escuro);
+}
+
+.area-foto-mini img {
+    width: 100%;
+    max-width: 130px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.sem-foto-campo {
+    color: var(--texto);
+    font-size: 0.82rem;
     opacity: 0.7;
     text-align: center;
 }
@@ -199,12 +266,12 @@
         font-size: 1.18rem;
     }
 
-    .card-campo-cabecalho h2 {
-        font-size: 1.3rem;
+    .card-destaque-cabecalho h2 {
+        font-size: 1.38rem;
     }
 
-    .card-campo-cabecalho span {
-        font-size: 1.05rem;
+    .card-campo-mini {
+        flex: 1 1 45%;
     }
 
     .btn-seta {

@@ -1,13 +1,13 @@
 // ============================================================================
-// PREGAÇÃO — SEMANAL (SEGUNDA A DOMINGO) + IMAGENS POR DATA (YYYY-MM-DD.jpg)
+// PREGAÇÃO — NAVEGAÇÃO DIÁRIA + DESTAQUE + CALENDÁRIO DA SEMANA (SEG A DOM)
 // Coloque as imagens em ./src/img/04campo/ com a data do dia da saída:
 // Exemplos: 2026-12-28.jpg, 2026-12-29.jpg, 2026-12-30.jpg, 2026-12-31.jpg
 // ============================================================================
 const PASTA_CAMPO = "./src/img/04campo/";
 const EXTENSAO_CAMPO = ".jpg";
 
-const SEMANAS_PARA_TRAS_CAMPO = 2;
-const SEMANAS_PARA_FRENTE_CAMPO = 12;
+const DIAS_PARA_TRAS_CAMPO = 14;
+const DIAS_PARA_FRENTE_CAMPO = 60;
 
 const GRADE_SEMANAL_CAMPO = [
     { diaSemana: 1, nome: "SEGUNDA", hora: "18:30", local: "IBATÉ" },
@@ -50,6 +50,19 @@ function getSegundaDaSemana(dateObj) {
     return segunda;
 }
 
+function getConfigDia(dateObj) {
+    const diaSem = dateObj.getDay();
+    const encontrado = GRADE_SEMANAL_CAMPO.find((g) => g.diaSemana === diaSem);
+    if (encontrado) return encontrado;
+
+    return {
+        diaSemana: 5,
+        nome: "SEXTA",
+        hora: "Sem saída fixa",
+        local: "—"
+    };
+}
+
 function verificarImagemExiste(url) {
     return new Promise((resolve) => {
         const teste = new Image();
@@ -89,29 +102,33 @@ function iniciarMenu() {
 }
 
 async function iniciarCampo() {
-    const container = document.querySelector("#calendario-campo");
+    const destaqueContainer = document.querySelector("#destaque-dia-campo");
+    const calendarioContainer = document.querySelector("#calendario-campo");
     const btnAnterior = document.querySelector("#btn-anterior");
     const btnProximo = document.querySelector("#btn-proximo");
     const labelPeriodo = document.querySelector("#label-periodo");
-    const subtituloPeriodo = document.querySelector("#subtitulo-periodo");
     const faixaSemanaExtenso = document.querySelector("#faixa-semana-extenso");
 
-    if (!container) return;
+    if (!destaqueContainer || !calendarioContainer) return;
 
-    const hoje = new Date();
-    const hojeISO = formatarISO(hoje);
-    const segundaAtual = getSegundaDaSemana(hoje);
+    const agora = new Date();
+    const dataHoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate(), 12, 0, 0);
+    const hojeTs = dataHoje.getTime();
+    const hojeISO = formatarISO(dataHoje);
 
-    const semanas = [];
-    for (let offset = -SEMANAS_PARA_TRAS_CAMPO; offset <= SEMANAS_PARA_FRENTE_CAMPO; offset++) {
-        const seg = new Date(segundaAtual);
-        seg.setDate(seg.getDate() + offset * 7);
-        const dom = new Date(seg);
-        dom.setDate(dom.getDate() + 6);
-        semanas.push({ segunda: seg, domingo: dom });
+    // Data fixa exibida na faixa roxa (não muda ao clicar nas setas)
+    if (faixaSemanaExtenso) {
+        faixaSemanaExtenso.textContent = formatarDataExtensoSemAno(dataHoje);
     }
 
-    let indiceAtual = semanas.findIndex((s) => s.segunda.getTime() === segundaAtual.getTime());
+    const datasNavegaveis = [];
+    for (let offset = -DIAS_PARA_TRAS_CAMPO; offset <= DIAS_PARA_FRENTE_CAMPO; offset++) {
+        const d = new Date(dataHoje);
+        d.setDate(d.getDate() + offset);
+        datasNavegaveis.push(d);
+    }
+
+    let indiceAtual = datasNavegaveis.findIndex((d) => d.getTime() === hojeTs);
     if (indiceAtual === -1) indiceAtual = 0;
 
     const cacheImagens = new Map();
@@ -127,68 +144,97 @@ async function iniciarCampo() {
     }
 
     async function renderizar() {
-        const semana = semanas[indiceAtual];
-        const cardsHTML = [];
+        const dataSelecionada = datasNavegaveis[indiceAtual];
+        const isoSelecionado = formatarISO(dataSelecionada);
+        const configSelecionado = getConfigDia(dataSelecionada);
+        const urlFotoDestaque = await resolverFoto(isoSelecionado);
+
+        const fotoDestaqueHTML = urlFotoDestaque
+            ? `<img src="${urlFotoDestaque}" alt="Designado ${configSelecionado.nome} - ${formatarCurtoBR(dataSelecionada)}">`
+            : `<span class="sem-foto-campo">Sem foto (${isoSelecionado}${EXTENSAO_CAMPO})</span>`;
+
+        destaqueContainer.innerHTML = `
+            <article class="card-destaque-campo">
+                <div class="card-destaque-cabecalho">
+                    <h2>${configSelecionado.nome}</h2>
+                    <span>${formatarDataExtensoSemAno(dataSelecionada)}</span>
+                </div>
+                <div class="linhas-info-campo">
+                    <div class="linha-campo">
+                        <span class="rotulo-campo">LOCAL</span>
+                        <span class="valor-campo">${configSelecionado.local}</span>
+                    </div>
+                    <div class="linha-campo">
+                        <span class="rotulo-campo">HORÁRIO</span>
+                        <span class="valor-campo">${configSelecionado.hora}</span>
+                    </div>
+                </div>
+                <div class="area-foto-destaque">
+                    ${fotoDestaqueHTML}
+                </div>
+            </article>
+        `;
+
+        // Calendário compacto da semana (segunda a domingo) referente ao dia selecionado
+        const segundaRef = getSegundaDaSemana(dataSelecionada);
+        const itensSemana = [];
 
         for (const item of GRADE_SEMANAL_CAMPO) {
             const deslocamento = item.diaSemana === 0 ? 6 : item.diaSemana - 1;
-            const dataDia = new Date(semana.segunda);
+            const dataDia = new Date(segundaRef);
             dataDia.setDate(dataDia.getDate() + deslocamento);
 
             const iso = formatarISO(dataDia);
-            const ehHoje = iso === hojeISO;
             // eslint-disable-next-line no-await-in-loop
             const urlFoto = await resolverFoto(iso);
 
-            const fotoHTML = urlFoto
-                ? `<img src="${urlFoto}" alt="Designado ${item.nome} - ${formatarCurtoBR(dataDia)}">`
-                : `<span class="sem-foto-campo">Sem foto (${iso}${EXTENSAO_CAMPO})</span>`;
-
-            cardsHTML.push(`
-                <article class="card-campo-semana ${ehHoje ? "hoje" : ""}">
-                    <div class="card-campo-cabecalho">
-                        <h2>${item.nome}</h2>
-                        <span>${formatarDataExtensoSemAno(dataDia)}</span>
-                    </div>
-                    <div class="linhas-info-campo">
-                        <div class="linha-campo">
-                            <span class="rotulo-campo">LOCAL</span>
-                            <span class="valor-campo">${item.local}</span>
-                        </div>
-                        <div class="linha-campo">
-                            <span class="rotulo-campo">HORÁRIO</span>
-                            <span class="valor-campo">${item.hora}</span>
-                        </div>
-                    </div>
-                    <div class="area-foto-campo">
-                        ${fotoHTML}
-                    </div>
-                </article>
-            `);
+            itensSemana.push({
+                ...item,
+                dataDia,
+                iso,
+                ehSelecionado: iso === isoSelecionado,
+                ehHoje: iso === hojeISO,
+                urlFoto
+            });
         }
 
-        container.innerHTML = cardsHTML.join("");
+        calendarioContainer.innerHTML = itensSemana
+            .map((item) => {
+                const fotoMiniHTML = item.urlFoto
+                    ? `<img src="${item.urlFoto}" alt="Designado ${item.nome} - ${formatarCurtoBR(item.dataDia)}">`
+                    : `<span class="sem-foto-campo">Sem foto</span>`;
 
-        const segStr = formatarCurtoBR(semana.segunda);
-        const domStr = formatarCurtoBR(semana.domingo);
+                return `
+                    <article class="card-campo-mini ${item.ehSelecionado || item.ehHoje ? "ativo-hoje" : ""}">
+                        <div class="card-mini-cabecalho">
+                            <h3>${item.nome}</h3>
+                            <span>${formatarDataExtensoSemAno(item.dataDia)}</span>
+                        </div>
+                        <div class="meta-mini">
+                            <div><span>LOCAL</span><strong>${item.local}</strong></div>
+                            <div><span>HORÁRIO</span><strong>${item.hora}</strong></div>
+                        </div>
+                        <div class="area-foto-mini">
+                            ${fotoMiniHTML}
+                        </div>
+                    </article>
+                `;
+            })
+            .join("");
 
         if (labelPeriodo) {
-            labelPeriodo.textContent = semana.segunda.getTime() === segundaAtual.getTime()
-                ? "Semana atual"
-                : "Calendário Semanal";
-        }
-        if (subtituloPeriodo) {
-            subtituloPeriodo.textContent = `Seg ${segStr} a Dom ${domStr}`;
-        }
-        if (faixaSemanaExtenso) {
-            const anoTexto = semana.segunda.getFullYear() !== semana.domingo.getFullYear()
-                ? ` de ${semana.domingo.getFullYear()}`
-                : "";
-            faixaSemanaExtenso.textContent = `${formatarDataExtensoSemAno(semana.segunda)} a ${formatarDataExtensoSemAno(semana.domingo)}${anoTexto}`;
+            const tsSel = dataSelecionada.getTime();
+            if (tsSel === hojeTs) {
+                labelPeriodo.textContent = "Semana atual";
+            } else if (tsSel < hojeTs) {
+                labelPeriodo.textContent = "Semana anterior";
+            } else {
+                labelPeriodo.textContent = "Próxima semana";
+            }
         }
 
         if (btnAnterior) btnAnterior.disabled = indiceAtual <= 0;
-        if (btnProximo) btnProximo.disabled = indiceAtual >= semanas.length - 1;
+        if (btnProximo) btnProximo.disabled = indiceAtual >= datasNavegaveis.length - 1;
     }
 
     btnAnterior?.addEventListener("click", () => {
@@ -199,7 +245,7 @@ async function iniciarCampo() {
     });
 
     btnProximo?.addEventListener("click", () => {
-        if (indiceAtual < semanas.length - 1) {
+        if (indiceAtual < datasNavegaveis.length - 1) {
             indiceAtual += 1;
             renderizar();
         }
