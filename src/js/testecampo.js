@@ -107,7 +107,6 @@ async function iniciarCampo() {
     const btnAnterior = document.querySelector("#btn-anterior");
     const btnProximo = document.querySelector("#btn-proximo");
     const labelPeriodo = document.querySelector("#label-periodo");
-    const faixaSemanaExtenso = document.querySelector("#faixa-semana-extenso");
 
     if (!destaqueContainer || !calendarioContainer) return;
 
@@ -115,11 +114,6 @@ async function iniciarCampo() {
     const dataHoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate(), 12, 0, 0);
     const hojeTs = dataHoje.getTime();
     const hojeISO = formatarISO(dataHoje);
-
-    // Data fixa exibida na faixa roxa (não muda ao clicar nas setas)
-    if (faixaSemanaExtenso) {
-        faixaSemanaExtenso.textContent = formatarDataExtensoSemAno(dataHoje);
-    }
 
     const datasNavegaveis = [];
     for (let offset = -DIAS_PARA_TRAS_CAMPO; offset <= DIAS_PARA_FRENTE_CAMPO; offset++) {
