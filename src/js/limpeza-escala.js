@@ -45,8 +45,8 @@ const ESCALA_LIMPEZA = [
         ]
     },
     {
-        data: "07/01/2027",
-        diaSemana: "Quinta",
+        data: "06/01/2027",
+        diaSemana: "Quarta",
         fotos: [
             "./src/img/03limpeza/semana/samae.jpg",
             "./src/img/03limpeza/semana/ana.jpg",
@@ -65,8 +65,8 @@ const ESCALA_LIMPEZA = [
         ]
     },
     {
-        data: "14/01/2027",
-        diaSemana: "Quinta",
+        data: "13/01/2027",
+        diaSemana: "Quarta",
         fotos: [
             "./src/img/03limpeza/semana/miqueias.jpg",
             "./src/img/03limpeza/semana/ananda.jpg",
@@ -85,8 +85,8 @@ const ESCALA_LIMPEZA = [
         ]
     },
     {
-        data: "21/01/2027",
-        diaSemana: "Quinta",
+        data: "20/01/2027",
+        diaSemana: "Quarta",
         fotos: [
             "./src/img/03limpeza/semana/witor.jpg",
             "./src/img/03limpeza/semana/vitoria.jpg",
@@ -105,8 +105,8 @@ const ESCALA_LIMPEZA = [
         ]
     },
     {
-        data: "28/01/2027",
-        diaSemana: "Quinta",
+        data: "27/01/2027",
+        diaSemana: "Quarta",
         fotos: [
             "./src/img/03limpeza/semana/nerci.jpg",
             "./src/img/03limpeza/semana/estela.jpg",
@@ -125,8 +125,8 @@ const ESCALA_LIMPEZA = [
         ]
     },
     {
-        data: "04/02/2027",
-        diaSemana: "Quinta",
+        data: "03/02/2027",
+        diaSemana: "Quarta",
         fotos: [
             "./src/img/03limpeza/semana/samio.jpg",
             "./src/img/03limpeza/semana/jayne.jpg",
@@ -145,8 +145,8 @@ const ESCALA_LIMPEZA = [
         ]
     },
     {
-        data: "11/02/2027",
-        diaSemana: "Quinta",
+        data: "10/02/2027",
+        diaSemana: "Quarta",
         fotos: [
             "./src/img/03limpeza/semana/witor.jpg",
             "./src/img/03limpeza/semana/vitoria.jpg",
