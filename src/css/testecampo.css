@@ -168,7 +168,7 @@
 
 .area-foto-destaque img {
     width: 100%;
-    max-width: 245px; /* <<<--- imagem aqui */
+    max-width: 200px; /* <<<--- imagem aqui (destaque do dia) */
     height: auto;
     object-fit: contain;
     border-radius: 8px;
@@ -248,7 +248,7 @@
 
 .area-foto-mini img {
     width: 100%;
-    max-width: 130px;
+    max-width: 100px; /* <<<--- imagem aqui (calendário da semana embaixo) */
     height: auto;
     object-fit: contain;
     border-radius: 6px;
