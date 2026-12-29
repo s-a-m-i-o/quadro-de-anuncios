@@ -31,6 +31,13 @@ function formatarCurtoBR(dateObj) {
     return `${d}/${m}`;
 }
 
+function formatarDataCompletaBR(dateObj) {
+    const d = String(dateObj.getDate()).padStart(2, "0");
+    const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+    const y = dateObj.getFullYear();
+    return `${d}/${m}/${y}`;
+}
+
 function capitalizar(texto) {
     return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
@@ -114,6 +121,7 @@ async function iniciarCampo() {
     const dataHoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate(), 12, 0, 0);
     const hojeTs = dataHoje.getTime();
     const hojeISO = formatarISO(dataHoje);
+    const msPorDia = 24 * 60 * 60 * 1000;
 
     const datasNavegaveis = [];
     for (let offset = -DIAS_PARA_TRAS_CAMPO; offset <= DIAS_PARA_FRENTE_CAMPO; offset++) {
@@ -217,13 +225,15 @@ async function iniciarCampo() {
             .join("");
 
         if (labelPeriodo) {
-            const tsSel = dataSelecionada.getTime();
-            if (tsSel === hojeTs) {
-                labelPeriodo.textContent = "Semana atual";
-            } else if (tsSel < hojeTs) {
-                labelPeriodo.textContent = "Semana anterior";
+            const diffDias = Math.round((dataSelecionada.getTime() - hojeTs) / msPorDia);
+            if (diffDias === 0) {
+                labelPeriodo.textContent = "Hoje";
+            } else if (diffDias === -1) {
+                labelPeriodo.textContent = "Ontem";
+            } else if (diffDias === 1) {
+                labelPeriodo.textContent = "Amanhã";
             } else {
-                labelPeriodo.textContent = "Próxima semana";
+                labelPeriodo.textContent = formatarDataCompletaBR(dataSelecionada);
             }
         }
 
