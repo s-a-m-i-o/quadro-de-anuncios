@@ -240,10 +240,10 @@ function iniciarLimpeza() {
 
     if (semanas.length === 0) {
         containerTabela.innerHTML = `<div class="aviso-vazio">Nenhuma escala cadastrada.</div>`;
-        btnAnterior.disabled = true;
-        btnProxima.disabled = true;
-        labelSemana.textContent = "Sem escalas";
-        intervaloSemana.textContent = "";
+        if (btnAnterior) btnAnterior.disabled = true;
+        if (btnProxima) btnProxima.disabled = true;
+        if (labelSemana) labelSemana.textContent = "Sem escalas";
+        if (intervaloSemana) intervaloSemana.textContent = "";
         return;
     }
 
@@ -262,30 +262,34 @@ function iniciarLimpeza() {
         const semana = semanas[indiceAtual];
         containerTabela.innerHTML = semana.cards.map(criarCardHTML).join("");
 
-        const inicioStr = formatarDataBR(semana.domingoDate);
-        const fimStr = formatarDataBR(semana.sabadoDate);
-        intervaloSemana.textContent = `Dom ${inicioStr} a Sáb ${fimStr}`;
-
-        if (semana.domingoTimestamp === chaveSemanaAtual) {
-            labelSemana.textContent = "Semana atual";
-        } else if (semana.domingoTimestamp < chaveSemanaAtual) {
-            labelSemana.textContent = "Semana anterior";
-        } else {
-            labelSemana.textContent = "Próxima semana";
+        if (intervaloSemana) {
+            const inicioStr = formatarDataBR(semana.domingoDate);
+            const fimStr = formatarDataBR(semana.sabadoDate);
+            intervaloSemana.textContent = `Dom ${inicioStr} a Sáb ${fimStr}`;
         }
 
-        btnAnterior.disabled = indiceAtual <= 0;
-        btnProxima.disabled = indiceAtual >= semanas.length - 1;
+        if (labelSemana) {
+            if (semana.domingoTimestamp === chaveSemanaAtual) {
+                labelSemana.textContent = "Semana atual";
+            } else if (semana.domingoTimestamp < chaveSemanaAtual) {
+                labelSemana.textContent = "Semana anterior";
+            } else {
+                labelSemana.textContent = "Próxima semana";
+            }
+        }
+
+        if (btnAnterior) btnAnterior.disabled = indiceAtual <= 0;
+        if (btnProxima) btnProxima.disabled = indiceAtual >= semanas.length - 1;
     }
 
-    btnAnterior.addEventListener("click", () => {
+    btnAnterior?.addEventListener("click", () => {
         if (indiceAtual > 0) {
             indiceAtual -= 1;
             renderizar();
         }
     });
 
-    btnProxima.addEventListener("click", () => {
+    btnProxima?.addEventListener("click", () => {
         if (indiceAtual < semanas.length - 1) {
             indiceAtual += 1;
             renderizar();

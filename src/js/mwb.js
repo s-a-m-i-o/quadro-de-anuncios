@@ -110,9 +110,7 @@ async function iniciarMWB() {
     const esquerdo = document.querySelector("#btn-esquerda");
     const direito = document.querySelector("#btn-direita");
     const img = document.querySelector("#imagem-semana");
-    const tituloSemana = document.querySelector("#titulo-semana");
     const labelSemana = document.querySelector("#label-semana");
-    const intervaloSemana = document.querySelector("#intervalo-semana");
 
     if (!esquerdo || !direito || !img) return;
 
@@ -145,8 +143,6 @@ async function iniciarMWB() {
         esquerdo.disabled = true;
         direito.disabled = true;
         if (labelSemana) labelSemana.textContent = "Sem imagens";
-        if (intervaloSemana) intervaloSemana.textContent = `Adicione YYYY-MM-DD${EXTENSAO_MWB} em ${PASTA_MWB}`;
-        if (tituloSemana) tituloSemana.textContent = "Nenhuma semana encontrada";
         return;
     }
 
@@ -164,14 +160,6 @@ async function iniciarMWB() {
         const semana = semanasDisponiveis[indiceAtual];
         img.src = semana.url;
         img.alt = `Designações da semana - ${formatarDataBR(semana.segundaDate)}`;
-
-        if (tituloSemana) {
-            tituloSemana.textContent = `Semana de ${formatarDataBR(semana.segundaDate)}`;
-        }
-
-        if (intervaloSemana) {
-            intervaloSemana.textContent = `Seg ${formatarDataBR(semana.segundaDate)} a Dom ${formatarDataBR(semana.domingoDate)}`;
-        }
 
         if (labelSemana) {
             if (semana.segundaTs === chaveSemanaAtual) {
